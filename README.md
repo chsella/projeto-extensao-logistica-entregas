@@ -26,10 +26,17 @@ Analisar a evolução temporal do indicador médio de entrega dos pedidos e aval
 
 ## Indicador de entrega
 
-O indicador foi calculado pela diferença entre a data estimada e a data efetiva de entrega:
+O indicador foi calculado pela diferença entre a data efetiva e a data estimada de entrega:
 
-`Indicador = Data estimada de entrega - Data real de entrega`
+`Indicador = Data real de entrega - Data estimada de entrega`
 
+Interpretação:
+
+- Valores negativos: entregas realizadas antes da data estimada.
+- Valores próximos de zero: entregas próximas da data estimada.
+- Valores positivos: entregas realizadas após a data estimada.
+
+Os pedidos foram agrupados pela data de compra, calculando-se a média diária do indicador para a construção da série temporal.
 Interpretação:
 
 - Valores positivos: entregas antecipadas.
