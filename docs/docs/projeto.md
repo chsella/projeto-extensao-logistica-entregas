@@ -3,6 +3,7 @@
 
 ## 1. Introdução
 
+
 A logística é um dos fatores fundamentais para o funcionamento do comércio eletrônico, pois influencia diretamente a experiência dos consumidores e a eficiência das operações de venda e distribuição. Nesse contexto, o acompanhamento dos prazos de entrega permite identificar padrões de desempenho e compreender o comportamento das operações ao longo do tempo.
 
 Este projeto utiliza o Brazilian E-Commerce Public Dataset by Olist, que reúne informações de pedidos realizados em plataformas de comércio eletrônico brasileiras. A partir dos dados disponibilizados, foi desenvolvida uma análise temporal do indicador médio de entrega, considerando a diferença entre a data estimada e a data efetiva de entrega dos pedidos.
