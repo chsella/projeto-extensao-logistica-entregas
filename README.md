@@ -71,17 +71,22 @@ O desenvolvimento foi organizado nas seguintes etapas:
 - **Prophet:** modelo de previsão temporal, avaliado em configuração original e ajustada, sem sazonalidade anual.
 
 ## Resultados
+## Resultados
 
-Os modelos de previsão foram avaliados utilizando os conjuntos de treinamento e teste, respeitando a ordem cronológica da série temporal.
+Os modelos foram avaliados utilizando uma divisão cronológica entre treinamento e teste, com 121 observações no conjunto de teste.
 
-Foram utilizadas as métricas:
+A comparação apresentou os seguintes resultados:
 
-- **MAE (Erro Absoluto Médio):** mede a média dos erros absolutos das previsões.
-- **RMSE (Raiz do Erro Quadrático Médio):** penaliza erros maiores, permitindo avaliar a magnitude dos desvios.
+| Modelo | MAE | RMSE |
+|---|---:|---:|
+| Naive | 4,5847 | 5,7251 |
+| SARIMA | 7,6238 | 9,0359 |
+| Prophet original | 10,1699 | 12,4203 |
+| Prophet ajustado | 4,7022 | 6,7412 |
 
-Os resultados numéricos serão atualizados após a execução final dos modelos com o indicador de entrega corrigido.
+O modelo Naive apresentou o melhor desempenho, com os menores valores de MAE e RMSE. O Prophet ajustado também apresentou resultados próximos, enquanto SARIMA e Prophet original tiveram erros superiores.
 
-A comparação entre os modelos Naive, SARIMA e Prophet permitirá identificar qual abordagem apresenta melhor desempenho na previsão do indicador médio diário de entrega.
+O MAPE não foi utilizado como métrica principal devido à presença de valores nulos, próximos de zero ou negativos no indicador, o que dificulta sua interpretação.
 
 ## Base de dados
 
