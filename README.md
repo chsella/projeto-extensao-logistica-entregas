@@ -1,37 +1,80 @@
-
-# Análise de Desempenho Logístico e Previsão do Indicador de Entrega
+# Análise Temporal do Indicador Médio de Entrega no Comércio Eletrônico Brasileiro
 
 ## Sobre o projeto
 
-Projeto de extensão em Ciência de Dados desenvolvido a partir do Brazilian E-Commerce Public Dataset by Olist.
+Projeto desenvolvido para o componente Projeto Aplicado IV, do curso de Ciência de Dados da Universidade Presbiteriana Mackenzie.
 
-O objetivo é analisar o comportamento temporal do indicador de pontualidade das entregas e desenvolver modelos capazes de realizar previsões diárias desse indicador.
+O trabalho utiliza o Brazilian E-Commerce Public Dataset by Olist para analisar o comportamento temporal do indicador médio de entrega dos pedidos e comparar modelos de previsão de séries temporais.
+
+## Resumo
+
+O projeto tem como objetivo analisar o comportamento temporal do indicador médio de entrega no comércio eletrônico brasileiro. Para isso, foram utilizados dados públicos da Olist, transformando registros individuais de pedidos em uma série temporal diária, agrupada pela data de compra. A metodologia contempla preparação dos dados, análise exploratória temporal, decomposição da série, teste de estacionariedade e aplicação de modelos de previsão. Foram avaliados os modelos Naive, SARIMA e Prophet, incluindo uma configuração ajustada do Prophet sem sazonalidade anual. Os resultados foram comparados por meio das métricas MAE e RMSE. O modelo Naive apresentou o melhor desempenho, com MAE de 4,5847 e RMSE de 5,7251, seguido pelo Prophet ajustado.
 
 ## Objetivo
 
-Construir uma série temporal diária a partir dos pedidos entregues, calcular o indicador médio de entrega e comparar modelos de previsão, utilizando:
+Analisar a evolução temporal do indicador médio de entrega dos pedidos e avaliar a capacidade de diferentes modelos de séries temporais em prever seu comportamento.
 
-- Naive tradicional;
-- Naive sazonal;
-- SARIMA;
-- Prophet.
+### Objetivos específicos
+
+- Preparar e tratar os dados públicos da Olist.
+- Construir uma série temporal diária.
+- Investigar tendência, sazonalidade e resíduos.
+- Avaliar a estacionariedade por meio do teste ADF.
+- Analisar autocorrelação utilizando ACF e PACF.
+- Aplicar modelos Naive, SARIMA e Prophet.
+- Comparar os modelos utilizando MAE e RMSE.
+
+## Indicador de entrega
+
+O indicador foi calculado pela diferença entre a data estimada e a data efetiva de entrega:
+
+`Indicador = Data estimada de entrega - Data real de entrega`
+
+Interpretação:
+
+- Valores positivos: entregas antecipadas.
+- Valores próximos de zero: entregas próximas da data estimada.
+- Valores negativos: entregas realizadas após a data estimada.
+
+Os pedidos foram agrupados pela data de compra, calculando-se a média diária do indicador.
 
 ## Metodologia
 
-O projeto contempla:
+O desenvolvimento foi organizado nas seguintes etapas:
 
-1. Coleta e preparação dos dados;
-2. Construção da série temporal diária;
-3. Análise exploratória;
-4. Decomposição da série temporal;
-5. Teste de estacionariedade;
-6. Treinamento dos modelos;
-7. Avaliação por MAE, MAPE e RMSE;
-8. Diagnóstico dos resíduos e comparação dos resultados.
+1. Coleta dos dados públicos da Olist.
+2. Limpeza e preparação dos registros.
+3. Seleção dos pedidos entregues com datas válidas.
+4. Construção da série temporal diária.
+5. Análise exploratória e decomposição temporal.
+6. Teste de estacionariedade e análise ACF/PACF.
+7. Treinamento dos modelos de previsão.
+8. Avaliação e comparação dos resultados.
+
+## Modelos avaliados
+
+- **Naive:** modelo de referência baseado no último valor observado.
+- **SARIMA:** modelo estatístico que considera dependências temporais e estrutura sazonal.
+- **Prophet:** modelo de previsão temporal, avaliado em configuração original e ajustada, sem sazonalidade anual.
+
+## Resultados
+
+| Modelo | MAE | RMSE |
+|---|---:|---:|
+| Naive | 4,5847 | 5,7251 |
+| Prophet ajustado | 4,7022 | 6,7412 |
+| SARIMA | 7,6238 | 9,0359 |
+| Prophet original | 10,1699 | 12,4203 |
+
+O modelo Naive apresentou os menores valores de MAE e RMSE entre as configurações avaliadas. O Prophet ajustado apresentou desempenho próximo, enquanto o SARIMA e o Prophet original tiveram erros superiores.
+
+O MAPE não foi utilizado como métrica principal devido à possibilidade de valores nulos, próximos de zero ou negativos no indicador, o que compromete sua interpretação.
 
 ## Base de dados
 
-Brazilian E-Commerce Public Dataset by Olist.
+**Brazilian E-Commerce Public Dataset by Olist**
+
+Conjunto de dados público contendo informações sobre pedidos, clientes, produtos, pagamentos e entregas do comércio eletrônico brasileiro.
 
 ## Tecnologias
 
@@ -44,8 +87,10 @@ Brazilian E-Commerce Public Dataset by Olist.
 - Prophet
 - Google Colab
 
-## Autora
+## Autoria
 
 Ingryd Cristine Hidalgo Sella
 
-Ciência de Dados — Universidade Presbiteriana Mackenzie
+Curso de Ciência de Dados  
+Universidade Presbiteriana Mackenzie  
+Projeto Aplicado IV — 2026/02
