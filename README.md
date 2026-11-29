@@ -6,9 +6,9 @@ Projeto desenvolvido para o componente Projeto Aplicado IV, do curso de Ciência
 
 O trabalho utiliza o Brazilian E-Commerce Public Dataset by Olist para analisar o comportamento temporal do indicador médio de entrega dos pedidos e comparar modelos de previsão de séries temporais.
 
-## Resumo
+# Resumo
 
-O projeto tem como objetivo analisar o comportamento temporal do indicador médio de entrega no comércio eletrônico brasileiro. Para isso, foram utilizados dados públicos da Olist, transformando registros individuais de pedidos em uma série temporal diária, agrupada pela data de compra. A metodologia contempla preparação dos dados, análise exploratória temporal, decomposição da série, teste de estacionariedade e aplicação de modelos de previsão. Foram avaliados os modelos Naive, SARIMA e Prophet, incluindo uma configuração ajustada do Prophet sem sazonalidade anual. Os resultados foram comparados por meio das métricas MAE e RMSE. O modelo Naive apresentou o melhor desempenho, com MAE de 4,5847 e RMSE de 5,7251, seguido pelo Prophet ajustado.
+O projeto tem como objetivo analisar o comportamento temporal do indicador médio de entrega no comércio eletrônico brasileiro. Para isso, foram utilizados dados públicos da Olist, transformando registros individuais de pedidos em uma série temporal diária, agrupada pela data de compra. A metodologia contempla preparação dos dados, análise exploratória temporal, decomposição da série, teste de estacionariedade e aplicação de modelos de previsão. Foram avaliados os modelos Naive, SARIMA e Prophet, incluindo configurações ajustadas. O desempenho dos modelos foi comparado por meio das métricas MAE e RMSE.
 
 ## Objetivo
 
