@@ -6,13 +6,17 @@ Projeto desenvolvido para o componente Projeto Aplicado IV, do curso de Ciência
 
 O trabalho utiliza o Brazilian E-Commerce Public Dataset by Olist para analisar o comportamento temporal do indicador médio de entrega dos pedidos e comparar modelos de previsão de séries temporais.
 
-# Resumo
+## Resumo
 
 O projeto tem como objetivo analisar o comportamento temporal do indicador médio de entrega no comércio eletrônico brasileiro. Para isso, foram utilizados dados públicos da Olist, transformando registros individuais de pedidos em uma série temporal diária, agrupada pela data de compra. A metodologia contempla preparação dos dados, análise exploratória temporal, decomposição da série, teste de estacionariedade e aplicação de modelos de previsão. Foram avaliados os modelos Naive, SARIMA e Prophet, incluindo configurações ajustadas. O desempenho dos modelos foi comparado por meio das métricas MAE e RMSE.
 
 ## Objetivo
 
-Analisar a evolução temporal do indicador médio de entrega dos pedidos e avaliar a capacidade de diferentes modelos de séries temporais em prever seu comportamento.
+Analisar o comportamento temporal do indicador médio de entrega dos pedidos do comércio eletrônico brasileiro, utilizando dados públicos da Olist.
+
+O projeto busca identificar padrões e tendências na diferença entre a data efetiva e a data estimada de entrega, além de aplicar e comparar modelos de séries temporais para prever o comportamento futuro desse indicador.
+
+A proposta também busca avaliar a capacidade dos modelos de previsão em representar as variações do processo de entrega ao longo do tempo.
 
 ### Objetivos específicos
 
@@ -49,14 +53,16 @@ Os pedidos foram agrupados pela data de compra, calculando-se a média diária d
 
 O desenvolvimento foi organizado nas seguintes etapas:
 
-1. Coleta dos dados públicos da Olist.
+1. Coleta dos dados públicos do Brazilian E-Commerce Public Dataset by Olist.
 2. Limpeza e preparação dos registros.
 3. Seleção dos pedidos entregues com datas válidas.
-4. Construção da série temporal diária.
-5. Análise exploratória e decomposição temporal.
-6. Teste de estacionariedade e análise ACF/PACF.
-7. Treinamento dos modelos de previsão.
-8. Avaliação e comparação dos resultados.
+4. Cálculo do indicador de entrega, pela diferença entre a data real e a data estimada.
+5. Agrupamento dos pedidos pela data de compra, com cálculo da média diária do indicador.
+6. Análise exploratória, decomposição da série temporal e avaliação de estacionariedade.
+7. Análise das funções de autocorrelação (ACF) e autocorrelação parcial (PACF).
+8. Divisão cronológica da série em conjuntos de treinamento e teste, preservando a ordem temporal.
+9. Treinamento dos modelos Naive, SARIMA e Prophet.
+10. Avaliação e comparação dos modelos utilizando as métricas MAE e RMSE.
 
 ## Modelos avaliados
 
@@ -66,16 +72,16 @@ O desenvolvimento foi organizado nas seguintes etapas:
 
 ## Resultados
 
-| Modelo | MAE | RMSE |
-|---|---:|---:|
-| Naive | 4,5847 | 5,7251 |
-| Prophet ajustado | 4,7022 | 6,7412 |
-| SARIMA | 7,6238 | 9,0359 |
-| Prophet original | 10,1699 | 12,4203 |
+Os modelos de previsão foram avaliados utilizando os conjuntos de treinamento e teste, respeitando a ordem cronológica da série temporal.
 
-O modelo Naive apresentou os menores valores de MAE e RMSE entre as configurações avaliadas. O Prophet ajustado apresentou desempenho próximo, enquanto o SARIMA e o Prophet original tiveram erros superiores.
+Foram utilizadas as métricas:
 
-O MAPE não foi utilizado como métrica principal devido à possibilidade de valores nulos, próximos de zero ou negativos no indicador, o que compromete sua interpretação.
+- **MAE (Erro Absoluto Médio):** mede a média dos erros absolutos das previsões.
+- **RMSE (Raiz do Erro Quadrático Médio):** penaliza erros maiores, permitindo avaliar a magnitude dos desvios.
+
+Os resultados numéricos serão atualizados após a execução final dos modelos com o indicador de entrega corrigido.
+
+A comparação entre os modelos Naive, SARIMA e Prophet permitirá identificar qual abordagem apresenta melhor desempenho na previsão do indicador médio diário de entrega.
 
 ## Base de dados
 
@@ -93,6 +99,16 @@ Conjunto de dados público contendo informações sobre pedidos, clientes, produ
 - Scikit-learn
 - Prophet
 - Google Colab
+
+## Conclusão
+
+O projeto propõe a aplicação de técnicas de análise e previsão de séries temporais para investigar o comportamento do indicador médio de entrega dos pedidos da Olist.
+
+A transformação dos registros individuais em uma série temporal diária permite analisar tendências, padrões e variações ao longo do período estudado.
+
+A comparação entre os modelos Naive, SARIMA e Prophet será utilizada para avaliar o desempenho das diferentes abordagens de previsão.
+
+Os resultados finais e a identificação do modelo com melhor desempenho serão consolidados após a execução definitiva dos modelos com o indicador de entrega corrigido.
 
 ## Autoria
 
