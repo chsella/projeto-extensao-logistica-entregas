@@ -1,97 +1,112 @@
 
-# Resultados e Análise do Modelo Preditivo
+# Resultados e Discussão
 
-## 1. Caracterização da base de dados
+## 1. Visão geral
 
-Após a integração das bases do Olist, foi obtida uma base consolidada com **99.441 registros e 17 colunas**. Não foram identificados registros duplicados pelo identificador do pedido.
+Esta etapa apresenta os resultados obtidos na avaliação dos modelos de previsão aplicados à série temporal do indicador médio de entrega do comércio eletrônico brasileiro, construída a partir da base pública da Olist.
 
-Para a análise dos prazos de entrega, foram considerados apenas os pedidos entregues que apresentavam datas válidas de entrega efetiva e estimada, totalizando **96.470 pedidos**.
+O objetivo foi comparar o desempenho de diferentes abordagens de previsão, utilizando um período de teste separado cronologicamente dos dados de treinamento.
 
-## 2. Análise dos atrasos
+## 2. Divisão dos dados
 
-A classificação dos pedidos foi realizada pela diferença entre a data efetiva e a data estimada de entrega.
+A série utilizada na modelagem foi composta por 602 observações diárias, compreendidas entre 05/01/2017 e 29/08/2018.
 
-- **Entrega no prazo ou antecipada:** diferença menor ou igual a zero.
-- **Entrega atrasada:** diferença maior que zero.
+A divisão foi realizada respeitando a ordem temporal dos dados:
 
-Os resultados foram:
-
-| Classificação | Quantidade | Participação |
-|---|---:|---:|
-| No prazo ou antecipada | 88.644 | 91,89% |
-| Atrasada | 7.826 | 8,11% |
-| **Total** | **96.470** | **100%** |
-
-A taxa de atraso de 8,11% demonstra que a maior parte dos pedidos analisados foi entregue dentro do prazo estimado ou antes dele.
-
-## 3. Desenvolvimento do modelo preditivo
-
-Foi desenvolvido um primeiro modelo de classificação utilizando Regressão Logística.
-
-A base foi dividida em conjuntos de treinamento e teste, mantendo a proporção das classes por meio da estratificação:
-
-- Treinamento: 77.176 registros.
-- Teste: 19.294 registros.
-- Estratégia de divisão: 80% para treinamento e 20% para teste.
-- Balanceamento: utilização de pesos de classe para considerar a diferença entre pedidos atrasados e não atrasados.
-
-Foram utilizadas variáveis relacionadas às características dos pedidos e ao prazo estimado, como valor dos produtos, frete, quantidade de itens, quantidade de vendedores, prazo estimado e estado do cliente.
-
-As datas efetivas de entrega e a quantidade de dias de atraso foram excluídas das variáveis preditoras para evitar vazamento de informações do resultado.
-
-## 4. Métricas de avaliação
-
-O desempenho inicial do modelo foi avaliado por meio de acurácia, precisão, recall e F1-score.
-
-| Métrica | Resultado |
+| Conjunto | Quantidade de observações |
 |---|---:|
-| Acurácia | 63,46% |
-| Precisão da classe de atraso | 13,09% |
-| Recall da classe de atraso | 62,17% |
-| F1-score da classe de atraso | 21,63% |
+| Treinamento | 481 |
+| Teste | 121 |
 
-A matriz de confusão apresentou os seguintes resultados:
+O treinamento foi utilizado para ajustar os modelos, enquanto o teste permitiu avaliar a capacidade de previsão em um período posterior, sem utilizar informações futuras durante o ajuste.
 
-| Resultado real / previsto | Não atrasado | Atrasado |
+A data inicial do período de teste foi 01/05/2018.
+
+## 3. Resultados dos modelos
+
+Foram avaliados quatro resultados de modelagem: Naive, SARIMA, Prophet original e Prophet ajustado.
+
+As métricas utilizadas foram MAE e RMSE. Em ambas, valores menores representam melhor desempenho preditivo.
+
+| Modelo | MAE | RMSE |
 |---|---:|---:|
-| Não atrasado | 11.271 | 6.458 |
-| Atrasado | 592 | 973 |
+| Naive | 4,5847 | 5,7251 |
+| Prophet ajustado | 4,7022 | 6,7412 |
+| SARIMA | 7,6238 | 9,0359 |
+| Prophet original | 10,1699 | 12,4203 |
 
-## 5. Interpretação dos resultados
+## 4. Interpretação dos resultados
 
-O modelo apresentou recall de 62,17% para a classe de pedidos atrasados, indicando que conseguiu identificar parte significativa dos atrasos existentes no conjunto de teste.
+### 4.1 Modelo Naive
 
-Entretanto, a precisão de 13,09% demonstra que uma parcela expressiva das previsões classificadas como atraso correspondeu a pedidos que não estavam atrasados.
+O modelo Naive apresentou o melhor desempenho entre as abordagens avaliadas, alcançando MAE de 4,5847 e RMSE de 5,7251.
 
-Esse comportamento indica a ocorrência de muitos falsos positivos. Portanto, embora o modelo consiga identificar uma parcela dos pedidos com atraso, sua capacidade de realizar previsões precisas ainda precisa ser aprimorada.
+Esse resultado indica que a utilização do último valor observado como referência para as previsões foi suficiente para obter erros menores do que os modelos mais complexos neste experimento.
 
-A acurácia de 63,46% também deve ser interpretada em conjunto com as demais métricas, considerando o desequilíbrio entre as classes.
+É importante destacar que a estratégia utilizada consiste em repetir o último valor da série de treinamento ao longo de todo o horizonte de previsão.
 
-## 6. Limitações identificadas
+### 4.2 Modelo Prophet ajustado
 
-Os resultados representam uma etapa inicial do desenvolvimento do projeto. Entre as principais limitações identificadas estão:
+O Prophet ajustado apresentou MAE de 4,7022 e RMSE de 6,7412, ficando próximo ao desempenho do modelo Naive.
 
-- Baixa precisão na identificação de pedidos atrasados.
-- Quantidade elevada de falsos positivos.
-- Necessidade de avaliar outras técnicas de classificação.
-- Necessidade de aprofundar a análise das variáveis utilizadas.
-- Necessidade de verificar a disponibilidade das variáveis no momento em que a previsão seria realizada.
+A configuração foi ajustada com a retirada da sazonalidade anual, mantendo a sazonalidade semanal.
 
-## 7. Próximas etapas
+Essa alteração foi realizada porque a série histórica possui menos de dois anos de observações, o que limita a quantidade de ciclos anuais disponíveis para identificar um padrão consistente.
 
-Para dar continuidade ao desenvolvimento, estão previstas as seguintes atividades:
+Embora o Prophet ajustado não tenha superado o Naive, apresentou desempenho consideravelmente melhor que a configuração original.
 
-1. Aprimorar a análise exploratória e a preparação dos dados.
-2. Avaliar outros algoritmos de classificação.
-3. Comparar os modelos utilizando as mesmas métricas.
-4. Investigar estratégias para reduzir os falsos positivos.
-5. Documentar os resultados comparativos.
-6. Consolidar as conclusões e recomendações do projeto.
+### 4.3 Modelo SARIMA
 
-## 8. Considerações finais
+O modelo SARIMA apresentou MAE de 7,6238 e RMSE de 9,0359.
 
-Os resultados iniciais demonstram a possibilidade de utilizar técnicas de Ciência de Dados para investigar fatores associados aos atrasos nas entregas do comércio eletrônico.
+Apesar de incorporar componentes autorregressivos e sazonais, seu desempenho foi inferior ao dos modelos Naive e Prophet ajustado.
 
-A Regressão Logística constituiu uma primeira referência para a construção do modelo preditivo. Apesar de apresentar capacidade de identificação de parte dos pedidos atrasados, os resultados apontam oportunidades de melhoria, principalmente em relação à precisão.
+Esse resultado demonstra que a utilização de uma estrutura estatística mais complexa não garante, necessariamente, maior precisão nas previsões.
 
-A continuidade do projeto permitirá avaliar outros algoritmos e identificar abordagens mais adequadas ao problema estudado.
+### 4.4 Prophet original
+
+A configuração original do Prophet apresentou MAE de 10,1699 e RMSE de 12,4203, sendo o pior resultado entre os modelos avaliados.
+
+A inclusão da sazonalidade anual pode ter prejudicado a previsão devido ao período histórico relativamente curto.
+
+A comparação com a configuração ajustada reforça a importância de avaliar a adequação dos componentes sazonais às características e à extensão dos dados disponíveis.
+
+## 5. Comparação dos modelos
+
+O modelo Naive obteve os menores valores de MAE e RMSE, sendo a melhor abordagem neste experimento.
+
+O Prophet ajustado apresentou resultados próximos ao baseline, indicando que a retirada da sazonalidade anual contribuiu para melhorar seu desempenho.
+
+O SARIMA e o Prophet original apresentaram erros superiores, demonstrando que suas configurações avaliadas não foram tão adequadas ao comportamento da série no período de teste.
+
+Os resultados evidenciam a importância de utilizar um modelo de referência simples antes de adotar métodos mais complexos. A comparação também demonstra que a escolha do modelo deve considerar as características dos dados, o horizonte de previsão e o desempenho efetivamente observado.
+
+## 6. Limitações do estudo
+
+Algumas limitações devem ser consideradas na interpretação dos resultados:
+
+- O conjunto de dados possui um período histórico limitado, especialmente para a identificação de sazonalidade anual.
+- A série foi construída a partir da média diária do indicador, podendo ocultar variações existentes entre pedidos individuais.
+- O modelo Naive utilizado repete o último valor observado durante todo o horizonte de teste.
+- O SARIMA foi avaliado com uma configuração específica, sem uma busca extensa por parâmetros.
+- O Prophet foi avaliado em duas configurações, mas outras combinações de parâmetros poderiam apresentar resultados diferentes.
+- Os resultados representam o comportamento do conjunto de dados analisado e não devem ser generalizados automaticamente para todas as operações de comércio eletrônico.
+
+## 7. Conclusão
+
+O projeto permitiu desenvolver uma análise temporal do indicador médio de entrega de pedidos do comércio eletrônico brasileiro, desde a preparação dos dados até a avaliação de modelos de previsão.
+
+A análise exploratória identificou dependência temporal entre as observações e forneceu evidências de estacionariedade por meio do teste ADF.
+
+Na etapa de modelagem, o modelo Naive apresentou o melhor desempenho, com MAE de 4,5847 e RMSE de 5,7251. O Prophet ajustado obteve resultados próximos, enquanto o SARIMA e o Prophet original apresentaram erros maiores.
+
+Conclui-se que, para a série e o período de teste avaliados, a abordagem mais simples foi a que apresentou maior precisão. O resultado reforça que modelos complexos devem ser comparados com baselines e que sua adoção precisa ser justificada pelo ganho efetivo de desempenho.
+
+Como possibilidade de continuidade, recomenda-se testar outras configurações dos modelos, ampliar o período de observação quando houver dados disponíveis e investigar variáveis adicionais que possam contribuir para explicar as variações do indicador.
+
+## 8. Reprodutibilidade
+
+Os procedimentos de preparação, análise exploratória, modelagem e avaliação estão documentados no notebook disponibilizado no repositório GitHub do projeto.
+
+A execução do notebook permite acompanhar as etapas desenvolvidas e reproduzir os resultados apresentados, respeitando as dependências e a disponibilidade da base de dados utilizada.
+
