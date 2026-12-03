@@ -1,0 +1,25 @@
+
+# Arquivos temporários do Python
+__pycache__/
+*.pyc
+
+# Arquivos temporários do Jupyter
+.ipynb_checkpoints/
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
+
+# Ambientes virtuais
+.venv/
+venv/
+
+# Bases de dados de grande volume
+data/raw/*.csv
+data/processed/*.csv
+
+# Arquivos compactados
+*.zip
+
+# Variáveis de ambiente
+.env
