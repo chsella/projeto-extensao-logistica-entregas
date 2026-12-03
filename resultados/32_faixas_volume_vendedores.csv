@@ -1,0 +1,6 @@
+faixa_volume,vendedores,total_associacoes,associacoes_atrasadas,taxa_media_vendedores,taxa_atraso_ponderada
+1 a 9,1733,5962,506,8.7994,8.4871
+10 a 49,812,17870,1406,7.9233,7.8679
+50 a 99,215,15035,1210,8.017,8.0479
+100 a 499,185,35301,2753,7.5376,7.7986
+500 ou mais,25,23643,1969,8.2277,8.328

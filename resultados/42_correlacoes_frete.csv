@@ -1,0 +1,11 @@
+variavel,registros_validos,pearson,spearman
+valor_produtos,96470,0.4112,0.4696
+quantidade_itens,96470,0.4394,0.3783
+valor_pagamento,96469,0.4915,0.567
+tempo_entrega_dias,96470,0.1672,0.3815
+prazo_prometido_dias,96470,0.2397,0.4574
+tempo_preparacao_dias,95105,0.0891,0.0432
+tempo_transporte_dias,96446,0.1436,0.4076
+dias_atraso,96470,-0.0495,-0.1552
+atrasado,96470,0.0253,0.0439
+atrasado_calendario,96470,0.0308,0.0524

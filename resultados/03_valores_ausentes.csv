@@ -1,0 +1,14 @@
+base,variavel,tipo_original,total_registros,registros_validos,valores_ausentes,percentual_ausentes,valores_distintos
+order_reviews,review_comment_title,object,99224,11568,87656,88.3415,4527
+order_reviews,review_comment_message,object,99224,40977,58247,58.7025,36159
+orders,order_delivered_customer_date,object,99441,96476,2965,2.9817,95664
+products,product_name_lenght,float64,32951,32341,610,1.8512,66
+products,product_category_name,object,32951,32341,610,1.8512,73
+products,product_description_lenght,float64,32951,32341,610,1.8512,2960
+products,product_photos_qty,float64,32951,32341,610,1.8512,19
+orders,order_delivered_carrier_date,object,99441,97658,1783,1.793,81018
+orders,order_approved_at,object,99441,99281,160,0.1609,90733
+products,product_weight_g,float64,32951,32949,2,0.0061,2204
+products,product_length_cm,float64,32951,32949,2,0.0061,99
+products,product_height_cm,float64,32951,32949,2,0.0061,102
+products,product_width_cm,float64,32951,32949,2,0.0061,95

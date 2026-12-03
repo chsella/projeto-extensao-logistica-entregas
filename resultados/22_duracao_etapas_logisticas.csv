@@ -1,0 +1,4 @@
+etapa,registros_validos,registros_ausentes,media_dias,mediana_dias,desvio_padrao,minimo,maximo,percentil_95
+tempo_aprovacao_dias,96456,14,0.4282,0.0143,0.8557,0.0,30.8935,2.011
+tempo_preparacao_dias,95105,1365,2.8534,1.8491,3.4855,0.0002,125.7626,8.1461
+tempo_transporte_dias,96446,24,9.3333,7.1003,8.7586,0.0,205.191,24.2087

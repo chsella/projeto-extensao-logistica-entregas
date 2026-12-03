@@ -1,0 +1,17 @@
+variavel,valores_ausentes,percentual_ausentes
+order_id,0,0.0
+customer_id,0,0.0
+order_status,0,0.0
+order_purchase_timestamp,0,0.0
+order_approved_at,160,0.1609
+order_delivered_carrier_date,1783,1.793
+order_delivered_customer_date,2965,2.9817
+order_estimated_delivery_date,0,0.0
+customer_state,0,0.0
+customer_city,0,0.0
+quantidade_itens,775,0.7794
+valor_produtos,775,0.7794
+valor_frete,775,0.7794
+quantidade_vendedores,775,0.7794
+valor_pagamento,1,0.001
+quantidade_pagamentos,1,0.001

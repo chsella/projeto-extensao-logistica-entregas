@@ -1,0 +1,9 @@
+variavel,registros_validos,q1,q3,iqr,limite_inferior,limite_superior,outliers_inferiores,outliers_superiores,total_outliers,percentual_outliers,observacao
+tempo_entrega_dias,96470,6.7662,15.7202,8.954,-6.6648,29.1512,0,4896,4896,5.0752,IQR convencional
+dias_atraso,96470,-16.2441,-6.3898,9.8543,-31.0254,8.3916,2042,2829,4871,5.0492,IQR convencional
+valor_frete,96470,13.85,24.02,10.17,-1.405,39.275,0,9694,9694,10.0487,IQR convencional
+valor_produtos,96470,45.9,149.9,104.0,-110.1,305.9,0,7658,7658,7.9382,IQR convencional
+valor_pagamento,96469,61.88,176.33,114.45,-109.795,348.005,0,7575,7575,7.8523,IQR convencional
+quantidade_itens,96470,1.0,1.0,0.0,1.0,1.0,0,9635,9635,9.9876,IQR zero: interpretar com cautela
+quantidade_vendedores,96470,1.0,1.0,0.0,1.0,1.0,0,1275,1275,1.3217,IQR zero: interpretar com cautela
+quantidade_pagamentos,96469,1.0,1.0,0.0,1.0,1.0,0,2875,2875,2.9802,IQR zero: interpretar com cautela

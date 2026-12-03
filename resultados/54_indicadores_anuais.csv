@@ -1,0 +1,4 @@
+ano_compra,total_pedidos,pedidos_atrasados,atrasados_calendario,tempo_medio_entrega,tempo_mediano_entrega,prazo_medio_prometido,tempo_medio_preparacao,tempo_medio_transporte,atraso_medio_entre_atrasados,frete_medio,taxa_atraso,taxa_atraso_calendario
+2016,267,4,3,19.6766,17.9443,55.4263,13.1092,5.8381,14.2894,23.1564,1.4981,1.1236
+2017,43426,2878,2453,13.0255,11.03,24.6764,3.0269,9.594,10.6955,22.0743,6.6274,5.6487
+2018,52777,4944,4078,12.1377,9.4806,22.8025,2.6543,9.1363,8.8822,23.3693,9.3677,7.7269

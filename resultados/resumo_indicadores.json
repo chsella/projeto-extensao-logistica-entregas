@@ -1,0 +1,21 @@
+{
+    "pedidos_originais": 99441,
+    "pedidos_analisados": 96470,
+    "pedidos_atrasados": 7826,
+    "pedidos_no_prazo_ou_antecipados": 88644,
+    "taxa_atraso_pct": 8.1124,
+    "taxa_no_prazo_pct": 91.8876,
+    "tempo_medio_entrega_dias": 12.5582,
+    "tempo_mediano_entrega_dias": 10.2175,
+    "prazo_medio_prometido_dias": 23.7363,
+    "atraso_medio_entre_atrasados_dias": 9.5518,
+    "frete_medio": 22.7858,
+    "taxa_atraso_calendario_pct": 6.7731,
+    "inicio_periodo": "2016-09-15 12:16:38",
+    "fim_periodo": "2018-08-29 15:00:37",
+    "meses_observados": 23,
+    "meses_elegiveis": 21,
+    "estados_clientes": 27,
+    "mes_maior_taxa_atraso": "2018-03",
+    "maior_taxa_mensal_pct": 21.362273311437953
+}

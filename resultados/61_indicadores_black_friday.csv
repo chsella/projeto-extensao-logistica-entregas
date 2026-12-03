@@ -1,0 +1,4 @@
+periodo_black_friday,total_pedidos,pedidos_atrasados,atrasados_calendario,tempo_medio_entrega,tempo_mediano_entrega,prazo_medio_prometido,tempo_medio_preparacao,tempo_medio_transporte,atraso_medio_entre_atrasados,frete_medio,taxa_atraso,taxa_atraso_calendario
+Semana anterior,1382,197,179,14.1441,11.315,21.0935,2.9629,10.7729,10.2972,24.6717,14.2547,12.9522
+Semana da Black Friday,3356,676,589,17.1457,14.193,23.1892,3.9882,12.6776,10.5348,21.8778,20.143,17.5507
+Semana posterior,1789,226,198,16.0247,13.2641,26.8091,3.2801,12.2659,8.0481,21.6273,12.6328,11.0676

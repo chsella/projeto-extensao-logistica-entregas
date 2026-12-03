@@ -1,0 +1,6 @@
+variavel,registros_validos,valores_ausentes,data_minima,data_maxima,datas_distintas
+order_purchase_timestamp,96470,0,2016-09-15 12:16:38,2018-08-29 15:00:37,95948
+order_approved_at,96456,14,2016-09-15 12:16:38,2018-08-29 15:10:26,88267
+order_delivered_carrier_date,96469,1,2016-10-08 10:34:01,2018-09-11 19:48:28,80106
+order_delivered_customer_date,96470,0,2016-10-11 13:46:32,2018-10-17 13:22:46,95658
+order_estimated_delivery_date,96470,0,2016-10-04 00:00:00,2018-10-25 00:00:00,445

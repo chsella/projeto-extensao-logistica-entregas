@@ -1,0 +1,22 @@
+variavel,descricao,tipo,total_registros,registros_validos,valores_ausentes,percentual_ausentes,valores_distintos
+order_id,Identificador único do pedido,object,96470,96470,0,0.0,96470
+customer_id,Identificador do cliente associado ao pedido,object,96470,96470,0,0.0,96470
+order_status,Situação operacional do pedido,object,96470,96470,0,0.0,1
+order_purchase_timestamp,Data e hora da compra,datetime64[ns],96470,96470,0,0.0,95948
+order_approved_at,Data e hora da aprovação,datetime64[ns],96470,96456,14,0.0145,88267
+order_delivered_carrier_date,Data de envio à transportadora,datetime64[ns],96470,96469,1,0.001,80106
+order_delivered_customer_date,Data efetiva de entrega ao cliente,datetime64[ns],96470,96470,0,0.0,95658
+order_estimated_delivery_date,Data estimada para entrega,datetime64[ns],96470,96470,0,0.0,445
+customer_state,Estado de destino do pedido,object,96470,96470,0,0.0,27
+customer_city,Município de destino do pedido,object,96470,96470,0,0.0,4085
+quantidade_itens,Quantidade de itens no pedido,float64,96470,96470,0,0.0,17
+valor_produtos,Valor total dos produtos em reais,float64,96470,96470,0,0.0,7636
+valor_frete,Valor total do frete em reais,float64,96470,96470,0,0.0,7877
+quantidade_vendedores,Número de vendedores distintos no pedido,float64,96470,96470,0,0.0,5
+valor_pagamento,Valor total dos pagamentos em reais,float64,96470,96469,1,0.001,27459
+quantidade_pagamentos,Quantidade de registros de pagamento,float64,96470,96469,1,0.001,19
+tempo_entrega_dias,Tempo entre a compra e a entrega em dias,float64,96470,96470,0,0.0,93803
+dias_atraso,Diferença entre entrega efetiva e estimada em dias,float64,96470,96470,0,0.0,91910
+situacao_entrega,Classificação do cumprimento do prazo,object,96470,96470,0,0.0,2
+atrasado,Indicador binário: 1 atrasado e 0 no prazo,int64,96470,96470,0,0.0,2
+mes_compra,Ano e mês da realização da compra,object,96470,96470,0,0.0,23

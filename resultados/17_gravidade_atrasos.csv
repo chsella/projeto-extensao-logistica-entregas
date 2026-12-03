@@ -1,0 +1,7 @@
+limite_dias,pedidos_acima_limite,percentual_total_pedidos,percentual_entre_atrasados
+1,6534,6.7731,83.4909
+7,3345,3.4674,42.7421
+15,1384,1.4346,17.6846
+30,360,0.3732,4.6001
+60,84,0.0871,1.0733
+90,47,0.0487,0.6006

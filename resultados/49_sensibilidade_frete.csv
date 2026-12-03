@@ -1,0 +1,9 @@
+cenario,variavel,registros_validos,pearson,spearman
+Base completa,tempo_entrega_dias,96470,0.1672,0.3815
+Base completa,tempo_transporte_dias,96446,0.1436,0.4076
+Base completa,dias_atraso,96470,-0.0495,-0.1552
+Base completa,atrasado,96470,0.0253,0.0439
+Frete até P99,tempo_entrega_dias,95505,0.2046,0.3797
+Frete até P99,tempo_transporte_dias,95482,0.1898,0.4084
+Frete até P99,dias_atraso,95505,-0.0708,-0.1561
+Frete até P99,atrasado,95505,0.0292,0.0428

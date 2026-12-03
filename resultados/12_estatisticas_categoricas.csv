@@ -1,0 +1,6 @@
+variavel,registros_validos,valores_ausentes,categorias_distintas,categoria_mais_frequente,frequencia,percentual_categoria
+order_status,96470,0,1,delivered,96470,100.0
+customer_state,96470,0,27,SP,40494,41.9757
+customer_city,96470,0,4085,sao paulo,15045,15.5955
+situacao_entrega,96470,0,2,No prazo ou antecipado,88644,91.8876
+mes_compra,96470,0,23,2017-11,7288,7.5547

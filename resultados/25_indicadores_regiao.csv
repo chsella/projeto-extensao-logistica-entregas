@@ -1,0 +1,6 @@
+regiao,total_pedidos,pedidos_atrasados,atrasados_calendario,tempo_medio_entrega,tempo_mediano_entrega,prazo_medio_prometido,atraso_medio_entre_atrasados,frete_medio,tempo_medio_transporte,tempo_medio_preparacao,taxa_atraso,taxa_atraso_calendario,participacao_pedidos,participacao_atrasos
+Nordeste,9044,1296,1150,20.005,17.3199,30.6532,11.712,35.9862,16.6432,2.9336,14.3299,12.7156,9.3749,16.5602
+Norte,1796,176,154,22.5923,20.1568,37.519,12.4719,41.3497,19.2452,2.8694,9.7996,8.5746,1.8617,2.2489
+Centro-Oeste,5624,448,367,15.0178,13.279,26.6544,8.4005,26.4884,11.8545,2.7391,7.9659,6.5256,5.8298,5.7245
+Sudeste,66193,4932,4048,10.7519,8.7101,21.6108,9.2329,19.8379,7.5464,2.8566,7.4509,6.1155,68.6151,63.0207
+Sul,13813,974,815,14.0324,12.1191,26.4131,8.2941,24.3482,10.7924,2.8296,7.0513,5.9002,14.3184,12.4457

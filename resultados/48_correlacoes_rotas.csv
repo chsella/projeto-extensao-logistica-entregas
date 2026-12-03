@@ -1,0 +1,9 @@
+tipo_rota,variavel,registros_validos,pearson,spearman
+Interestadual,tempo_entrega_dias,60961,0.0828,0.1346
+Interestadual,tempo_transporte_dias,60959,0.0519,0.1311
+Interestadual,dias_atraso,60961,-0.0096,-0.0377
+Interestadual,atrasado,60961,0.0158,0.0231
+Mesmo estado,tempo_entrega_dias,34234,0.1326,0.2872
+Mesmo estado,tempo_transporte_dias,34231,0.0777,0.2999
+Mesmo estado,dias_atraso,34234,-0.0326,-0.126
+Mesmo estado,atrasado,34234,0.0178,0.0061

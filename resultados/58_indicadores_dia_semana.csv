@@ -1,0 +1,8 @@
+dia_semana_numero,dia_semana,total_pedidos,pedidos_atrasados,atrasados_calendario,tempo_medio_entrega,tempo_mediano_entrega,prazo_medio_prometido,tempo_medio_preparacao,tempo_medio_transporte,atraso_medio_entre_atrasados,frete_medio,taxa_atraso,taxa_atraso_calendario
+0,Segunda-feira,15701,1421,1168,11.9982,9.3215,22.6036,2.3839,9.291,9.2291,23.0042,9.0504,7.439
+1,Terça-feira,15502,1316,1093,12.0757,9.3015,23.0661,2.533,9.2363,9.0745,22.6685,8.4892,7.0507
+2,Quarta-feira,15074,1176,990,12.443,9.3764,23.6462,2.6826,9.4592,10.3147,22.8664,7.8015,6.5676
+3,Quinta-feira,14322,1084,903,12.7406,11.221,24.0492,3.0378,9.3752,9.1401,22.7102,7.5688,6.305
+4,Sexta-feira,13684,1156,960,13.5734,11.3559,24.5422,3.7194,9.3685,9.5763,22.7958,8.4478,7.0155
+5,Sábado,10555,802,696,13.3627,10.9474,25.1601,3.3325,9.4925,10.746,22.9041,7.5983,6.594
+6,Domingo,11632,871,724,11.9576,9.7836,23.6502,2.4508,9.1192,9.1495,22.5169,7.488,6.2242

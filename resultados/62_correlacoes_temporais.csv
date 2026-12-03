@@ -1,0 +1,7 @@
+variavel,meses_validos,pearson,spearman
+taxa_atraso,21,0.5831,0.6766
+taxa_atraso_calendario,21,0.5538,0.6273
+tempo_medio_entrega,21,-0.2246,-0.0844
+tempo_medio_preparacao,21,-0.4647,-0.1727
+tempo_medio_transporte,21,0.2099,0.2065
+atraso_medio_entre_atrasados,21,-0.4909,-0.2896

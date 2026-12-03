@@ -1,0 +1,18 @@
+indicador,valor,unidade
+Total de pedidos originais,99441.0,pedidos
+Total de entregas válidas,96470.0,pedidos
+Pedidos atrasados - data e hora,7826.0,pedidos
+Taxa de atraso - data e hora,8.1124,%
+Taxa no prazo - data e hora,91.8876,%
+Pedidos atrasados - calendário,6534.0,pedidos
+Taxa de atraso - calendário,6.7731,%
+Taxa no prazo - calendário,93.2269,%
+Tempo médio de entrega,12.5582,dias
+Tempo mediano de entrega,10.2175,dias
+Prazo médio prometido,23.7363,dias
+Diferença média em relação ao prazo,-11.1781,dias
+Atraso médio entre atrasados - hora,9.5518,dias
+Atraso médio entre atrasados - calendário,10.6201,dias
+Atraso mediano entre atrasados - hora,5.8065,dias
+Tempo de entrega P95,29.274,dias
+Valor médio do frete,22.7858,R$

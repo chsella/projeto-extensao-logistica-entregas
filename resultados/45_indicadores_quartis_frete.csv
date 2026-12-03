@@ -1,0 +1,5 @@
+quartil_frete,total_pedidos,pedidos_atrasados,atrasados_calendario,frete_medio,frete_mediano,tempo_medio_entrega,tempo_mediano_entrega,prazo_medio_prometido,tempo_medio_transporte,atraso_medio_entre_atrasados,taxa_atraso,taxa_atraso_calendario
+"(-0.001, 13.85]",24153,1450,1063,10.4598,10.96,7.7698,6.3056,17.2778,4.794,6.5316,6.0034,4.4011
+"(13.85, 17.17]",24091,1973,1686,15.4636,15.3,12.9656,10.9322,24.1057,9.8403,9.5824,8.1898,6.9985
+"(17.17, 24.02]",24112,2172,1865,19.7888,19.17,14.0361,11.8012,25.9386,10.9435,10.3553,9.008,7.7347
+"(24.02, 1794.96]",24114,2231,1920,45.4437,36.06,15.4697,13.005,27.6343,11.7648,10.7053,9.2519,7.9622

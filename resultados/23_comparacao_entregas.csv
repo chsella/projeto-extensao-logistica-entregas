@@ -1,0 +1,3 @@
+situacao_entrega,pedidos,tempo_medio_entrega,tempo_mediano_entrega,prazo_medio_prometido,tempo_medio_aprovacao,tempo_medio_preparacao,tempo_medio_transporte,registros_validos_aprovacao,registros_validos_preparacao,registros_validos_transporte,frete_medio,valor_medio_produtos,quantidade_media_itens
+Atrasado,7826,31.5189,29.1547,21.9671,0.5131,5.3492,25.6825,7826,7792,7825,24.6236,148.0859,1.1135
+No prazo ou antecipado,88644,10.8843,9.7274,23.8925,0.4207,2.6307,7.8897,88630,87313,88621,22.6235,136.0648,1.1447
