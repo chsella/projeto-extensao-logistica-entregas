@@ -1,124 +1,376 @@
-# Análise Temporal do Indicador Médio de Entrega no Comércio Eletrônico Brasileiro
+# Projeto de Extensão — Logística de Entregas
 
-## Sobre o projeto
+## Análise de desempenho logístico e identificação de fatores associados a atrasos em entregas
 
-Projeto desenvolvido para o componente Projeto Aplicado IV, do curso de Ciência de Dados da Universidade Presbiteriana Mackenzie.
+**Universidade Presbiteriana Mackenzie**
 
-O trabalho utiliza o Brazilian E-Commerce Public Dataset by Olist para analisar o comportamento temporal do indicador médio de entrega dos pedidos e comparar modelos de previsão de séries temporais.
+**Curso:** Ciência de Dados
 
-## Resumo
+**Aluna:** Ingryd Cristine Hidalgo Sella
 
-O projeto tem como objetivo analisar o comportamento temporal do indicador médio de entrega no comércio eletrônico brasileiro. Para isso, foram utilizados dados públicos da Olist, transformando registros individuais de pedidos em uma série temporal diária, agrupada pela data de compra. A metodologia contempla preparação dos dados, análise exploratória temporal, decomposição da série, teste de estacionariedade e aplicação de modelos de previsão. Foram avaliados os modelos Naive, SARIMA e Prophet, incluindo configurações ajustadas. O desempenho dos modelos foi comparado por meio das métricas MAE e RMSE.
+**RA:** 10424934
 
-## Objetivo
+---
 
-Analisar o comportamento temporal do indicador médio de entrega dos pedidos do comércio eletrônico brasileiro, utilizando dados públicos da Olist.
+## 1. Contextualização
 
-O projeto busca identificar padrões e tendências na diferença entre a data efetiva e a data estimada de entrega, além de aplicar e comparar modelos de séries temporais para prever o comportamento futuro desse indicador.
+O crescimento do comércio eletrônico brasileiro trouxe novos desafios relacionados à eficiência logística, ao cumprimento dos prazos de entrega e à experiência dos consumidores.
 
-A proposta também busca avaliar a capacidade dos modelos de previsão em representar as variações do processo de entrega ao longo do tempo.
+Este projeto utiliza dados públicos da Olist, plataforma brasileira de comércio eletrônico, para investigar padrões e características associados aos atrasos nas entregas.
+
+A proposta consiste na aplicação de técnicas de Ciência de Dados para transformar registros operacionais em informações relevantes para o acompanhamento do desempenho logístico e o apoio à tomada de decisão.
+
+## 2. Problema de pesquisa
+
+Como a análise de dados pode auxiliar na identificação de fatores associados aos atrasos nas entregas e contribuir para o acompanhamento do desempenho logístico?
+
+### Lacuna identificada
+
+O acompanhamento isolado da quantidade de pedidos entregues não permite compreender adequadamente as diferenças de desempenho entre regiões, vendedores, períodos e características operacionais.
+
+Dessa forma, torna-se necessário integrar diferentes fontes de dados e desenvolver indicadores que permitam identificar padrões, períodos críticos e oportunidades de melhoria.
+
+## 3. Objetivos
+
+### Objetivo geral
+
+Analisar o desempenho logístico das entregas realizadas no contexto do comércio eletrônico brasileiro, identificando características associadas ao cumprimento e descumprimento dos prazos estimados.
 
 ### Objetivos específicos
 
-- Preparar e tratar os dados públicos da Olist.
-- Construir uma série temporal diária.
-- Investigar tendência, sazonalidade e resíduos.
-- Avaliar a estacionariedade por meio do teste ADF.
-- Analisar autocorrelação utilizando ACF e PACF.
-- Aplicar modelos Naive, SARIMA e Prophet.
-- Comparar os modelos utilizando MAE e RMSE.
+- Organizar e integrar as bases de dados disponíveis.
+- Avaliar a qualidade e a consistência dos registros.
+- Desenvolver indicadores de desempenho logístico.
+- Identificar valores extremos e inconsistências.
+- Investigar diferenças geográficas nas entregas.
+- Avaliar o desempenho dos vendedores.
+- Comparar entregas interestaduais e intraestaduais.
+- Investigar a relação entre frete e atrasos.
+- Identificar períodos críticos da operação logística.
+- Propor recomendações fundamentadas nos resultados.
 
-## Indicador de entrega
+## 4. Fonte dos dados
 
-O indicador foi calculado pela diferença entre a data efetiva e a data estimada de entrega:
+Foi utilizado o conjunto de dados público Brazilian E-Commerce Public Dataset by Olist.
 
-`Indicador = Data real de entrega - Data estimada de entrega`
+Fonte: https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
 
-Interpretação:
+| Base de dados | Registros originais |
+|---|---:|
+| Orders | 99.441 |
+| Customers | 99.441 |
+| Order Items | 112.650 |
+| Order Payments | 103.886 |
+| Order Reviews | 99.224 |
+| Products | 32.951 |
+| Sellers | 3.095 |
+| Geolocation | 1.000.163 |
+| Category Translation | 71 |
 
-- Valores negativos: entregas realizadas antes da data estimada.
-- Valores próximos de zero: entregas próximas da data estimada.
-- Valores positivos: entregas realizadas após a data estimada.
+As nove bases foram submetidas à auditoria inicial de qualidade dos dados.
 
-Os pedidos foram agrupados pela data de compra, calculando-se a média diária do indicador para a construção da série temporal.
-Interpretação:
+A integração principal utilizou informações de pedidos, clientes, itens e pagamentos, preservando a granularidade de um registro por pedido. Informações dos vendedores foram utilizadas em análises complementares.
 
-- Valores positivos: entregas antecipadas.
-- Valores próximos de zero: entregas próximas da data estimada.
-- Valores negativos: entregas realizadas após a data estimada.
-
-Os pedidos foram agrupados pela data de compra, calculando-se a média diária do indicador.
-
-## Metodologia
-
-O desenvolvimento foi organizado nas seguintes etapas:
-
-1. Coleta dos dados públicos do Brazilian E-Commerce Public Dataset by Olist.
-2. Limpeza e preparação dos registros.
-3. Seleção dos pedidos entregues com datas válidas.
-4. Cálculo do indicador de entrega, pela diferença entre a data real e a data estimada.
-5. Agrupamento dos pedidos pela data de compra, com cálculo da média diária do indicador.
-6. Análise exploratória, decomposição da série temporal e avaliação de estacionariedade.
-7. Análise das funções de autocorrelação (ACF) e autocorrelação parcial (PACF).
-8. Divisão cronológica da série em conjuntos de treinamento e teste, preservando a ordem temporal.
-9. Treinamento dos modelos Naive, SARIMA e Prophet.
-10. Avaliação e comparação dos modelos utilizando as métricas MAE e RMSE.
-
-## Modelos avaliados
-
-- **Naive:** modelo de referência baseado no último valor observado.
-- **SARIMA:** modelo estatístico que considera dependências temporais e estrutura sazonal.
-- **Prophet:** modelo de previsão temporal, avaliado em configuração original e ajustada, sem sazonalidade anual.
-
-## Resultados
-## Resultados
-
-Os modelos foram avaliados utilizando uma divisão cronológica entre treinamento e teste, com 121 observações no conjunto de teste.
-
-A comparação apresentou os seguintes resultados:
-
-| Modelo | MAE | RMSE |
-|---|---:|---:|
-| Naive | 4,5847 | 5,7251 |
-| SARIMA | 7,6238 | 9,0359 |
-| Prophet original | 10,1699 | 12,4203 |
-| Prophet ajustado | 4,7022 | 6,7412 |
-
-O modelo Naive apresentou o melhor desempenho, com os menores valores de MAE e RMSE. O Prophet ajustado também apresentou resultados próximos, enquanto SARIMA e Prophet original tiveram erros superiores.
-
-O MAPE não foi utilizado como métrica principal devido à presença de valores nulos, próximos de zero ou negativos no indicador, o que dificulta sua interpretação.
-
-## Base de dados
-
-**Brazilian E-Commerce Public Dataset by Olist**
-
-Conjunto de dados público contendo informações sobre pedidos, clientes, produtos, pagamentos e entregas do comércio eletrônico brasileiro.
-
-## Tecnologias
+## 5. Tecnologias utilizadas
 
 - Python
+- Google Colab
 - Pandas
 - NumPy
 - Matplotlib
-- Statsmodels
-- Scikit-learn
-- Prophet
-- Google Colab
+- Seaborn
+- SciPy
+- Jupyter Notebook
+- GitHub
 
-## Conclusão
+## 6. Metodologia
 
-O projeto propõe a aplicação de técnicas de análise e previsão de séries temporais para investigar o comportamento do indicador médio de entrega dos pedidos da Olist.
+O desenvolvimento do projeto foi organizado nas seguintes etapas:
 
-A transformação dos registros individuais em uma série temporal diária permite analisar tendências, padrões e variações ao longo do período estudado.
+1. Carregamento e auditoria das nove bases.
+2. Levantamento de metadados.
+3. Identificação de valores ausentes e duplicidades.
+4. Tratamento e integração dos dados.
+5. Estatísticas descritivas.
+6. Análise de outliers pelo método IQR.
+7. Desenvolvimento de indicadores logísticos.
+8. Análise geográfica.
+9. Análise de vendedores e rotas.
+10. Análise do valor do frete.
+11. Análise temporal e sazonalidade.
+12. Consolidação e exportação dos resultados.
 
-A comparação entre os modelos Naive, SARIMA e Prophet será utilizada para avaliar o desempenho das diferentes abordagens de previsão.
+Foram utilizadas medidas de tendência central, dispersão, quartis, percentis, distribuições de frequência e correlações de Pearson e Spearman.
 
-Os resultados finais e a identificação do modelo com melhor desempenho serão consolidados após a execução definitiva dos modelos com o indicador de entrega corrigido.
+Também foram realizadas análises de sensibilidade para avaliar a influência de valores extremos e dos critérios de classificação de atrasos.
 
-## Autoria
+## 7. Indicadores consolidados
 
-Ingryd Cristine Hidalgo Sella
+| Indicador | Resultado |
+|---|---:|
+| Pedidos originais | 99.441 |
+| Pedidos válidos analisados | 96.470 |
+| Variáveis da base analítica final | 36 |
+| Pedidos atrasados | 7.826 |
+| Pedidos no prazo ou antecipados | 88.644 |
+| Taxa de atraso | 8,11% |
+| Taxa de cumprimento do prazo | 91,89% |
+| Taxa de atraso por dia de calendário | 6,77% |
+| Tempo médio de entrega | 12,56 dias |
+| Tempo mediano de entrega | 10,22 dias |
+| Prazo médio prometido | 23,74 dias |
+| Atraso médio entre pedidos atrasados | 9,55 dias |
+| Frete médio | R$ 22,79 |
+| Unidades federativas analisadas | 27 |
+| Meses observados | 23 |
 
-Curso de Ciência de Dados  
-Universidade Presbiteriana Mackenzie  
-Projeto Aplicado IV — 2026/02
+O período de compra dos pedidos analisados compreende setembro de 2016 a agosto de 2018.
+
+### Critérios de classificação
+
+O indicador principal considera a diferença entre a data e hora efetiva da entrega e a data e hora estimada.
+
+Como análise complementar, foi utilizado o critério de dias do calendário, que desconsidera diferenças de horário dentro da mesma data.
+
+A utilização dos dois critérios permitiu avaliar a sensibilidade do indicador de atraso.
+
+## 8. Principais resultados da análise exploratória
+
+### 8.1. Cumprimento dos prazos
+
+Dos 96.470 pedidos analisados, 88.644 foram entregues no prazo ou antecipadamente, enquanto 7.826 apresentaram atrasos pelo critério principal.
+
+Embora a maior parte das entregas tenha cumprido o prazo, os pedidos atrasados apresentaram atraso médio de 9,55 dias.
+
+### 8.2. Etapas do processo logístico
+
+| Indicador | Pedidos no prazo | Pedidos atrasados |
+|---|---:|---:|
+| Tempo médio de entrega | 10,88 dias | 31,52 dias |
+| Tempo médio de preparação | 2,63 dias | 5,35 dias |
+| Tempo médio de transporte | 7,89 dias | 25,68 dias |
+
+A etapa de transporte apresentou a maior diferença absoluta de duração entre os pedidos atrasados e aqueles entregues no prazo.
+
+Esse resultado indica a importância do acompanhamento das diferentes etapas operacionais, considerando que os indicadores possuem quantidades distintas de registros válidos.
+
+### 8.3. Desempenho geográfico
+
+| Região | Taxa de atraso |
+|---|---:|
+| Nordeste | 14,33% |
+| Norte | 9,80% |
+| Centro-Oeste | 7,97% |
+| Sudeste | 7,45% |
+| Sul | 7,05% |
+
+O Nordeste apresentou a maior taxa regional de atraso.
+
+Entre os estados com pelo menos 100 pedidos analisados, Alagoas apresentou a maior taxa, atingindo 23,93%.
+
+São Paulo e Rio de Janeiro concentraram conjuntamente aproximadamente 51,76% dos pedidos atrasados.
+
+Os resultados demonstram a importância de avaliar simultaneamente a taxa de atraso e o volume absoluto de ocorrências.
+
+### 8.4. Vendedores e rotas
+
+Foram identificados 2.970 vendedores associados aos pedidos analisados.
+
+A análise por vendedor utilizou pares únicos de pedido e vendedor, evitando a multiplicação de registros decorrente de pedidos com múltiplos itens.
+
+Os 100 vendedores com maior quantidade de ocorrências concentraram aproximadamente 49,67% das associações entre pedidos atrasados e vendedores.
+
+Na análise restrita aos pedidos com vendedor único, foram identificadas diferenças entre operações interestaduais e intraestaduais.
+
+| Tipo de operação | Taxa de atraso | Tempo médio de entrega |
+|---|---:|---:|
+| Mesmo estado | 6,13% | 7,97 dias |
+| Interestadual | 9,37% | 15,21 dias |
+
+As operações interestaduais apresentaram maior duração média e maior taxa de atraso.
+
+### 8.5. Valor do frete
+
+O valor médio do frete foi de R$ 22,79, com mediana de R$ 17,17.
+
+| Faixa de frete | Taxa de atraso |
+|---|---:|
+| Até R$ 10 | 6,22% |
+| R$ 10 a R$ 20 | 7,78% |
+| R$ 20 a R$ 30 | 9,06% |
+| R$ 30 a R$ 50 | 9,25% |
+| R$ 50 a R$ 100 | 9,64% |
+| Acima de R$ 100 | 11,12% |
+
+Apesar das diferenças entre as faixas, a correlação de Spearman entre o valor do frete e a ocorrência de atrasos foi de apenas 0,0439.
+
+Portanto, o valor do frete não deve ser utilizado isoladamente como explicação para o descumprimento dos prazos.
+
+### 8.6. Evolução temporal
+
+Março de 2018 apresentou a maior taxa mensal de atraso entre os meses elegíveis, atingindo 21,36%.
+
+Os meses de novembro de 2017, fevereiro de 2018 e março de 2018 concentraram aproximadamente 45,83% dos atrasos identificados.
+
+A correlação de Spearman entre o volume mensal de pedidos entregues e a taxa de atraso foi de 0,6766, considerando 21 meses elegíveis.
+
+### 8.7. Estudo de caso — Black Friday de 2017
+
+| Indicador | Semana anterior | Janela Black Friday | Semana posterior |
+|---|---:|---:|---:|
+| Pedidos analisados | 1.382 | 3.356 | 1.789 |
+| Pedidos atrasados | 197 | 676 | 226 |
+| Taxa de atraso | 14,25% | 20,14% | 12,63% |
+
+A janela de sete dias iniciada em 24 de novembro de 2017 apresentou crescimento de aproximadamente 142,84% no volume de pedidos analisados em relação à semana anterior.
+
+Simultaneamente, a taxa de atraso aumentou 5,89 pontos percentuais.
+
+Os resultados reforçam a relevância do planejamento da capacidade operacional em períodos promocionais, sem estabelecer uma relação causal.
+
+## 9. Storytelling — Dos dados à tomada de decisão
+
+A análise começou com 99.441 pedidos registrados na base original. Após o tratamento e a validação dos dados, foram selecionados 96.470 pedidos entregues com informações adequadas para a avaliação logística.
+
+Inicialmente, a taxa geral de cumprimento do prazo de 91,89% indicou que a maioria das entregas apresentou desempenho satisfatório.
+
+Entretanto, o aprofundamento da análise revelou que os atrasos não estavam distribuídos uniformemente.
+
+As diferenças entre regiões, vendedores e operações interestaduais demonstraram que o desempenho logístico precisa ser acompanhado de forma segmentada.
+
+A comparação das etapas operacionais identificou diferenças expressivas nos tempos de preparação e, principalmente, de transporte dos pedidos atrasados.
+
+A investigação do frete demonstrou que custos mais elevados estão associados a entregas mais demoradas, mas possuem associação individual muito fraca com a ocorrência de atrasos.
+
+A análise temporal identificou períodos críticos e demonstrou que maiores volumes mensais de pedidos entregues estiveram associados a maiores taxas de atraso.
+
+Também foi observado que a redução do tempo médio de entrega não necessariamente representou uma melhoria no cumprimento dos prazos, evidenciando a importância de acompanhar os prazos prometidos aos consumidores.
+
+Assim, o projeto demonstra como a integração de dados e a construção de indicadores podem contribuir para uma visão mais abrangente do desempenho logístico.
+
+## 10. Recomendações
+
+Com base nos resultados, são propostas as seguintes ações:
+
+- Monitorar continuamente a taxa e o volume de atrasos.
+- Acompanhar separadamente os tempos de preparação e transporte.
+- Priorizar a investigação de regiões e operações com desempenho crítico.
+- Desenvolver indicadores de acompanhamento por vendedor.
+- Avaliar a adequação dos prazos prometidos aos consumidores.
+- Planejar antecipadamente a capacidade logística em períodos promocionais.
+- Utilizar o valor do frete como indicador complementar.
+- Desenvolver mecanismos de alerta para desvios operacionais.
+- Acompanhar a evolução temporal dos indicadores.
+
+As recomendações representam oportunidades de melhoria identificadas a partir dos dados, não intervenções implementadas ou avaliadas na organização.
+
+## 11. Resultados e evidências
+
+O projeto produziu:
+
+- 68 tabelas de resultados em formato CSV.
+- 48 gráficos em formato PNG.
+- 4 bases de dados processadas.
+- 1 base analítica final com 96.470 pedidos e 36 variáveis.
+- Notebook com as etapas da análise.
+- Relatório acadêmico final em Word e PDF.
+
+A base analítica final está incluída entre as quatro bases processadas.
+
+### Acesso aos materiais
+
+- [Notebooks da análise](notebooks/)
+- [Documentação acadêmica](docs/)
+- [Relatório final em PDF](docs/Relatorio_Final_Logistica_Olist.pdf)
+- [Relatório final em Word](docs/Relatorio_Final_Logistica_Olist.docx)
+- [Tabelas de resultados](resultados/)
+- [Gráficos da análise exploratória](resultados/graficos/)
+- [Indicadores consolidados](resultados/67_resumo_indicadores_finais.csv)
+- [Documentação dos dados](data/README.md)
+- [Bases originais](data/raw/)
+- [Documentação das bases processadas](data/processed/)
+
+## 12. Organização do repositório
+
+| Pasta ou arquivo | Finalidade |
+|---|---|
+| data/raw/ | Bases originais e instruções de obtenção |
+| data/processed/ | Documentação das bases processadas |
+| docs/ | Relatórios e documentação acadêmica |
+| notebooks/ | Notebooks de análise |
+| resultados/ | Tabelas e indicadores |
+| resultados/graficos/ | Visualizações produzidas |
+| src/ | Códigos complementares |
+| requirements.txt | Dependências do projeto |
+| .gitignore | Controle de arquivos não versionados |
+| README.md | Apresentação geral do projeto |
+
+Os arquivos de etapas anteriores foram preservados para manter o histórico do desenvolvimento acadêmico.
+
+## 13. Como reproduzir a análise
+
+1. Baixar os nove arquivos CSV originais da Olist pelo Kaggle.
+2. Acessar a pasta notebooks deste repositório.
+3. Abrir o notebook final `01_Analise_Logistica_Olist_Final_ipynb.ipynb` no Google Colab.
+4. Executar as células sequencialmente.
+5. Selecionar os nove arquivos originais quando solicitado.
+6. Aguardar o processamento e a geração dos indicadores.
+7. Realizar o download do pacote final de resultados.
+
+As versões das bibliotecas utilizadas estão documentadas no arquivo requirements.txt.
+
+A base de geolocalização deve ser obtida diretamente na fonte original devido ao seu tamanho.
+
+As bases processadas podem ser geradas novamente pelo notebook.
+
+## 14. Limitações
+
+- Os dados possuem natureza histórica e observacional.
+- A análise não estabelece relações de causalidade.
+- Não houve acesso a sistemas internos ou informações confidenciais da organização.
+- Não estão disponíveis todas as informações sobre transportadoras, capacidade operacional e eventos externos.
+- A cobertura temporal parcial limita comparações anuais e conclusões sobre sazonalidade recorrente.
+- Grupos com poucos registros exigem cautela na interpretação.
+- Categorias de produtos e avaliações dos clientes foram auditadas, mas não aprofundadas na análise de atrasos.
+
+## 15. Conclusão
+
+O projeto demonstrou a aplicação de técnicas de Ciência de Dados à investigação do desempenho logístico no comércio eletrônico brasileiro.
+
+A integração das bases, a análise exploratória e o desenvolvimento de indicadores permitiram identificar padrões relevantes relacionados aos atrasos nas entregas.
+
+Os resultados reforçam a importância de uma abordagem multidimensional, considerando aspectos geográficos, operacionais, temporais e comerciais.
+
+A proposta analítica pode contribuir para o acompanhamento do desempenho logístico e para a identificação de oportunidades de melhoria nos processos de entrega.
+
+## 16. Apresentação final
+
+O vídeo de apresentação acadêmica será disponibilizado nesta seção após sua publicação no YouTube.
+
+## 17. Referências
+
+OLIST. Brazilian E-Commerce Public Dataset by Olist. Kaggle.
+
+https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
+
+Python: https://www.python.org/
+
+Pandas: https://pandas.pydata.org/
+
+NumPy: https://numpy.org/
+
+Matplotlib: https://matplotlib.org/
+
+Seaborn: https://seaborn.pydata.org/
+
+SciPy: https://scipy.org/
+
+Google Colab: https://colab.research.google.com/
+
+---
+
+**Universidade Presbiteriana Mackenzie**
+
+**Ciência de Dados — Projeto de Extensão**
+
+Projeto desenvolvido para fins acadêmicos.
