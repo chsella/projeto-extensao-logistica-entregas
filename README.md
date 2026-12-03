@@ -345,7 +345,19 @@ A proposta analítica pode contribuir para o acompanhamento do desempenho logís
 
 ## 16. Apresentação final
 
-O vídeo de apresentação acadêmica será disponibilizado nesta seção após sua publicação no YouTube.
+A apresentação acadêmica reúne a contextualização do problema, a metodologia, a análise exploratória, os principais resultados, o storytelling e as recomendações relacionadas ao desempenho logístico das entregas.
+
+### Vídeo da apresentação
+
+[![Assista à apresentação final](https://img.youtube.com/vi/aU0TtgXzj2A/0.jpg)](https://youtu.be/aU0TtgXzj2A)
+
+[Assistir à apresentação completa no YouTube](https://youtu.be/aU0TtgXzj2A)
+
+### Materiais da apresentação
+
+- [Apresentação em PowerPoint](apresentacao/Apresentacao_Final_Logistica_Olist.pptx)
+- [Apresentação em PDF](apresentacao/Apresentacao_Final_Logistica_Olist.pdf)
+- [Roteiro da apresentação](apresentacao/Roteiro_Video_Logistica_Olist.pdf)
 
 ## 17. Referências
 
