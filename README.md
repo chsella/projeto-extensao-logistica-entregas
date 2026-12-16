@@ -12,6 +12,14 @@
 
 ---
 
+## Apresentação gravada e materiais
+
+- [Vídeo da apresentação anterior](https://youtu.be/aU0TtgXzj2A) — nova gravação a publicar.
+- [Apresentação em PDF](apresentacao/Apresentacao_Final_Logistica_Olist.pdf)
+- [Apresentação em PowerPoint](apresentacao/Apresentacao_Final_Logistica_Olist.pptx)
+- [Roteiro integral](apresentacao/Roteiro_Video_Logistica_Olist.pdf)
+- [Relatório final atualizado](docs/Relatorio_Final_Logistica_Olist.pdf)
+
 ## 1. Contextualização
 
 O crescimento do comércio eletrônico brasileiro trouxe novos desafios relacionados à eficiência logística, ao cumprimento dos prazos de entrega e à experiência dos consumidores.
@@ -248,6 +256,56 @@ Também foi observado que a redução do tempo médio de entrega não necessaria
 
 Assim, o projeto demonstra como a integração de dados e a construção de indicadores podem contribuir para uma visão mais abrangente do desempenho logístico.
 
+### 9.1. Roteiro da apresentação gravada
+
+**Slide 1 — Apresentação do projeto**
+
+Olá, meu nome é Ingryd Cristine Hidalgo Sella, estudante de Ciência de Dados da Universidade Presbiteriana Mackenzie. Apresento o projeto de extensão Análise de desempenho logístico e identificação de fatores associados a atrasos em entregas. O objetivo é transformar registros históricos do comércio eletrônico em indicadores que apoiem o acompanhamento das entregas. Nesta apresentação, vou mostrar como a análise evolui de uma visão geral da operação para a identificação de prioridades de investigação.
+
+**Slide 2 — Contexto e organização**
+
+A organização de referência é a Olist, plataforma brasileira de comércio eletrônico. O estudo utiliza dados públicos históricos, sem acesso a sistemas internos ou informações confidenciais. A área do problema é a logística de pedidos, especialmente o cumprimento do prazo prometido. O fluxo envolve compra, aprovação, preparação, envio, transporte e entrega. Acompanhar essas etapas é importante porque uma entrega rápida não é necessariamente uma entrega dentro do prazo acordado.
+
+**Slide 3 — Problema e lacuna**
+
+A pergunta de pesquisa é: como a análise de dados pode auxiliar na identificação de fatores associados aos atrasos e contribuir para o acompanhamento do desempenho logístico? A lacuna identificada é que a quantidade total de entregas ou a média geral não revela diferenças entre regiões, vendedores, etapas e períodos. Por isso, precisamos integrar informações dispersas e distinguir velocidade de entrega, cumprimento do prazo e volume absoluto de atrasos.
+
+**Slide 4 — Objetivos e proposta analítica**
+
+A proposta analítica foi organizada em quatro ações: auditar e integrar os dados, medir o desempenho, investigar diferenças entre grupos e propor indicadores de acompanhamento. Foram calculados tempos de entrega e diferenças em relação ao prazo prometido. A análise utiliza estatísticas descritivas, quartis, percentis, identificação de extremos pelo método IQR e correlações de Pearson e Spearman. A finalidade é orientar decisões e novas investigações, não comprovar relações de causa e efeito.
+
+**Slide 5 — Dados e metodologia**
+
+A fonte é o Brazilian E-Commerce Public Dataset by Olist, disponível no Kaggle. Foram auditadas nove bases. A integração principal utilizou pedidos, clientes, itens e pagamentos, com agregação por pedido para evitar duplicidades. Dos 99.441 pedidos originais, foram excluídos 2.963 de outros status e oito entregues sem as datas necessárias. A base final contém 96.470 pedidos únicos e 36 variáveis. Os vendedores foram utilizados em análises complementares. O processamento foi realizado em Python, com Pandas, NumPy, Matplotlib, Seaborn e SciPy.
+
+**Slide 6 — Análise exploratória**
+
+Neste gráfico, observamos a distribuição do tempo de entrega. A média é de 12,56 dias, enquanto a mediana é de 10,22 dias. Essa diferença mostra por que a média não deve ser interpretada isoladamente. Pelo método IQR, 5,08% dos tempos foram identificados como extremos. Esses valores foram mantidos, pois podem representar ocorrências relevantes da operação. A análise das distribuições e dos extremos permite compreender a variabilidade que seria ocultada por um único indicador agregado.
+
+**Slide 7 — Indicadores logísticos**
+
+Dos pedidos analisados, 91,89% foram entregues no prazo ou antecipadamente, e 8,11%, equivalentes a 7.826 pedidos, apresentaram atraso. Entre os atrasados, a média de atraso foi de 9,55 dias. Pelo critério alternativo de dias do calendário, a taxa foi de 6,77%. A comparação das etapas mostra que o transporte durou em média 25,68 dias nos pedidos atrasados, contra 7,89 nos pontuais. Essa diferença indica uma frente prioritária de investigação, sem demonstrar que o transporte seja a causa isolada dos atrasos.
+
+**Slide 8 — Geografia**
+
+A análise geográfica revela prioridades distintas. O Nordeste apresentou a maior taxa regional, de 14,33%. Alagoas registrou 23,93% de atraso entre 397 pedidos. Entretanto, São Paulo e Rio de Janeiro concentraram juntos 51,76% dos atrasos. Portanto, uma região com maior taxa não necessariamente concentra o maior número de ocorrências. Para orientar ações, é importante acompanhar simultaneamente a proporção de atrasos e o volume absoluto, considerando o tamanho de cada grupo.
+
+**Slide 9 — Vendedores, rotas e frete**
+
+Foram identificados 2.970 vendedores. Os cem com maior número de ocorrências concentraram 49,67% das associações entre pedidos atrasados e vendedores. Na análise de pedidos com vendedor único, a taxa interestadual foi de 9,37%, contra 6,13% nas operações dentro do mesmo estado. Já a correlação de Spearman entre frete e ocorrência de atraso foi de apenas 0,0439. Embora as faixas de frete apresentem diferenças, o valor do frete isoladamente possui associação muito fraca com atrasos.
+
+**Slide 10 — Evolução temporal e Black Friday**
+
+Março de 2018 apresentou a maior taxa mensal entre os meses elegíveis, de 21,36%. Para aprofundar a análise temporal, foi estudada a Black Friday de 2017. Na semana anterior, foram analisados 1.382 pedidos, com taxa de atraso de 14,25%. Na janela promocional, foram 3.356 pedidos e taxa de 20,14%. Isso representa aumento de 142,84% no volume e de 5,89 pontos percentuais na taxa. Os resultados sugerem a importância de planejar capacidade em períodos promocionais, sem estabelecer causalidade.
+
+**Slide 11 — Storytelling e recomendações**
+
+A narrativa começa com uma operação que apresenta bom cumprimento geral de prazo, mas revela concentrações de atrasos ao aprofundar a análise. A partir desses achados, propomos monitorar a mediana e o percentil 95 das etapas de preparação e transporte, acompanhar taxa e volume por origem, destino e vendedor, planejar períodos promocionais e revisar os prazos prometidos. Os resultados pretendidos são melhorar a visibilidade operacional e apoiar a priorização de investigações. Não foram estabelecidas metas de redução nem medidos impactos reais na Olist.
+
+**Slide 12 — Conclusão**
+
+O projeto demonstra como a integração de dados permite identificar prioridades de investigação logística. Foram produzidas 68 tabelas, 48 gráficos e quatro bases processadas. A base é histórica e observacional, portanto os resultados não comprovam causalidade nem representam uma intervenção implantada na empresa. O notebook, o relatório e as evidências estão disponíveis no GitHub. Como contribuição acadêmica, a metodologia oferece uma referência para acompanhar indicadores de entrega de forma segmentada e fundamentada. Obrigada pela atenção.
+
 ## 10. Recomendações
 
 Com base nos resultados, são propostas as seguintes ações:
@@ -273,7 +331,7 @@ O projeto produziu:
 - 4 bases de dados processadas.
 - 1 base analítica final com 96.470 pedidos e 36 variáveis.
 - Notebook com as etapas da análise.
-- Relatório acadêmico final em Word e PDF.
+- Relatório acadêmico final em PDF.
 
 A base analítica final está incluída entre as quatro bases processadas.
 
@@ -282,9 +340,8 @@ A base analítica final está incluída entre as quatro bases processadas.
 - [Notebooks da análise](notebooks/)
 - [Documentação acadêmica](docs/)
 - [Relatório final em PDF](docs/Relatorio_Final_Logistica_Olist.pdf)
-- [Relatório final em Word](docs/Relatorio_Final_Logistica_Olist.docx)
 - [Tabelas de resultados](resultados/)
-- [Gráficos da análise exploratória](resultados/graficos/)
+- [Gráficos da análise exploratória](resultados/)
 - [Indicadores consolidados](resultados/67_resumo_indicadores_finais.csv)
 - [Documentação dos dados](data/README.md)
 - [Bases originais](data/raw/)
@@ -299,7 +356,7 @@ A base analítica final está incluída entre as quatro bases processadas.
 | docs/ | Relatórios e documentação acadêmica |
 | notebooks/ | Notebooks de análise |
 | resultados/ | Tabelas e indicadores |
-| resultados/graficos/ | Visualizações produzidas |
+| resultados/ | Visualizações produzidas |
 | src/ | Códigos complementares |
 | requirements.txt | Dependências do projeto |
 | .gitignore | Controle de arquivos não versionados |
